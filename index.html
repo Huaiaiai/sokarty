@@ -1,0 +1,69 @@
+<div class="gallery">
+      <div class="polaroid">
+        <img src="5881741825800868342.jpg" alt="سُكَّرتي" />
+        <p>روحك الحلوة❣️ بتخلي كل يوم أحلى</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="5881741825800868343.jpg" alt="سُكَّرتي" />
+        <p>وجودك في حياتي نعمة بشكر ربنا عليها 🫂❣️</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="5881741825800868344.jpg" alt="سُكَّرتي" />
+        <p>ملامحك الهادية هي راحتي 🫂❣️</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="5881741825800868345.jpg" alt="سُكَّرتي" />
+        <p>أجمل بداية ليا في الدنيا 🫂❣️</p>
+      </div>
+
+      <div class="polaroid">
+        <img src="5881741825800868347.jpg" alt="سُكَّرتي قدام المراية" />
+        <p>حتى من بعيد.. خطفتي قلبي 🫂❣️</p>
+      </div>
+    </div>
+
+    <footer>
+      <button class="love-btn" onclick="burstHearts(25)">دوسي هنا عشان يوصلك حضن وقلوب 🫂❣️</button>
+      <div class="code-line">while(true) { love("Sokarty"); } // &lt;3</div>
+    </footer>
+  </div>
+
+  <script>
+    const fullMessage = "رغم اننا بقالنا سوا 24 ساعة بس روحي بقت فيكي وبقيت حاسس انك جزء مني وان حياتي بقا ليها لازمه ,بحبك يا سكرتي و اوعي ابدا تحسي بزعل او خنقة , انا دايما جمبك ومعاكي ..... بحبك 3>";
+
+    function startSurprise() {
+      document.getElementById('intro-screen').classList.add('hidden');
+      const main = document.getElementById('main-content');
+      main.classList.add('visible');
+      burstHearts(35);
+      setTimeout(typeMessage, 500);
+    }
+
+    function typeMessage() {
+      const target = document.getElementById('typewriter');
+      let i = 0;
+      const cursor = document.createElement('span');
+      cursor.className = 'cursor';
+      target.appendChild(cursor);
+
+      function nextChar() {
+        if (i < fullMessage.length) {
+          cursor.insertAdjacentText('beforebegin', fullMessage.charAt(i));
+          i++;
+          setTimeout(nextChar, 45);
+        } else {
+          cursor.remove();
+        }
+      }
+      nextChar();
+    }
+
+    function burstHearts(count) {
+      const emojis = ['🫂', '❣️', '🤎', '✨', '🤍'];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el
